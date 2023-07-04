@@ -24,9 +24,13 @@ Application is based on interaction between users.
 Each user exists in a yearly event. Every piece of data that the users come in touch with is related to exactly one event - the currently set active event.
 In order to login after registering, a user must be approved by admin.
 
-User can only have one of the three user roles - buyer, seller and admin. Sellers offer **products** and **packages** of products (at discounted rates) while buyers buy products. Sellers start with no money and make money by selling. Buyers start with predetermined funds which they can spend on items. A seller can not buy - they only sell products to other buyers. A buyer must belong to a store and cannot sell.
+User can have a role of admin or a normal user. Normal user either be an buyer or a seller at a given moment. It would be safe to say such a system has somewhat of a state-machine attributes - depending on a state (buyer/seller), backend responds differently at user's API requests.
 
-A user can be registered without a role and a store. However, in that case they cannot log in until their role/store is set.
+A a seller, user offers **products** and **packages of products** (discounted for quantity). As a buyer, user can buy products from other sellers. Transaction is made when a seller generates an invoice and the buyer finalizes it. Finalization of an invoice takes the amount from the seller and the money from the buyer, triggering a web socket message to the seller.
+
+User who registers as a seller opens a store and is considered the store's owner. Every buyer must belong to a store which they pick during registration. When a buyer switches to a seller role for their own store, they can only access the store's balance. All users in a store share this same store's "wallet" and each store starts with no money. It makes money by selling. Buyers are initialized with 0 funds, but are set funds via web app - funds which they can spend on items. User in a seller state can not buy - seller can only sell products to other buyers.
+
+A user can be registered without a role and a store. However, in that case, they cannot log in until their role/store is set.
 
 ### 1.3 Defnitions, acronyms, and abbreviations
 **PHP** - _interpreted, weakly typed programming language_
@@ -46,10 +50,65 @@ Frontend application: https://github.com/foivz/pop-app-flutter
 The rest of the document states functional requirements for the application. It firstly describes the future software product in general, states its features, lists detailed descriptions of functional requirements, and lastly lists non-functional requirements.
 
 ## 2 Overall description
+Application such as this one provides a well standardized and well documented API. Behind every API lies a larger infrastructure of data storage and business logic. This chapter describes the application in more detail with these factors in focus.
 
 ### 2.1 Product perspective
+This product is not totally self-contained. Its purpose is to serve as a backend to an already existing Flutter application and a future Angular web application for managing students.
+
+#### 2.1.1 Dependencies
+It uses a database. In project's initial phase, it's going to be an H2 database, but later a transition is going to be made to MySQL hosted on the same server.
+
+As a Spring Boot project, it uses the following dependencies:
+* _H2 Database_
+* _Spring Boot Devtools_
+* _Spring Web_
+* _Spring Security_
+* _MySQL Driver_
+* _Spring REST Docs_
+
+#### 2.1.2 Endpoints
+The software should enable the following interfaces at its initial release.
+
+_These endpoints are used in the front-end application._
+
+_The web application uses endpoint that are going to be later defined as issues (outside of this SRS)._
+
+| Name | Purpose | Endpoint |
+| ---- | ------- | -------- |
+| "Login User" | "Login a user in the application / get valid JWT." | POST `/api/v2/user/login` |
+| "Register User" | "Register a user by using user's main defining attributes" | POST `/api/v2/user` |
+| "Set Role" | "Dynamically change role. It is already explained in 1.2.1 that changing role works similiar to changing a state of a state machine. API behaves differently for a buyer and a seller." | PATCH `/api/v2/user/{userId}/role` |
+| "Assign a Role to a User" | "Assigns a starting role to a user. If a user is a seller, also sets the new store with chosen name and makes the user a store owner. If user is assigned a buyer role, an existing store name needs to be passed." | POST `/api/v2/user/{userId}/role` |
+| - | - | - |
+| "Create a Store" | "SELLER ONLY: Create a store." | POST `/api/v2/stores` |
+| "Get All Stores" | "BUYER ONLY: Get all stores to be selected by a newly registered buyer." | GET `/api/v2/stores` |
+| "Get One Store" | "Get a store using its id." | GET `/api/v2/stores/{storeId}` |
+| "Get One Store's Id By Name" | "Get a store id using its name. This endpoint serves only to optimize the app." | GET `/api/v2/stores/{storeName}` |
+| "Assign a Store" | "Assign a store to a user." | POST `/api/v2/user/{userId}/store` |
+| - | - | - |
+| "Get Products" | "If user is a seller - get a list of products belonging to a seller. If user is a buyer - get a list of products that a buyer has access to (all available except those in their own store)" | GET `/api/v2/user/{userId}/products` |
+| "Add New Product" | "SELLER ONLY: Add new product. If no sent image, default image is going to be used." | POST `/api/v2/user/{userId}/product` |
+| "Edit Product" | "SELLER ONLY: Edit product information without editting its image." | PUT `/api/v2/user/{userId}/product/{productId}` |
+| "Edit Product's image" | "SELLER ONLY: Upload new product image" | POST `/api/v2/user/{userId}/product/{productId}/image` |
+| "Delete Product" | SELLER ONLY: "Delete a product by id" | DELETE `/api/v2/user/{userId}/product/{productId}` |
+| - | - | - |
+| "Add New Package" | SELLER ONLY: "Add a package of products. It's multiple products packed together, with a discount. If no sent image, default image is going to be used." | POST `/api/v2/user/{userId}/package` |
+| "Edit Package" | SELLER ONLY: "Update package information without editting its image." | PUT `/api/v2/user/{userId}/package/{packageId}` |
+| "Edit Package's image" | "SELLER ONLY: Upload new package image." | POST `/api/v2/user/{userId}/package/{packageId}/image` |
+| "Delete Package" | SELLER ONLY: "Delete a package" | DELETE `/api/v2/user/{userId}/package/{packageId}` |
+| "Add To Package" | "Add to package" | `/api/v2/` |
+| "Get All Packages" | "Seller gets their own store's packages. Buyer gets all available packages except for those from their own store." | GET `/api/v2/user/{userId}/package` |
+| "Get One Package" | "Get a package by its id." | GET `/api/v2/user/{userId}/package/{packageId}` |
+| - | - | - |
+| "Get Wallet Balance" | "Get current balance state of the user. If user is buyer, then remaining funds for buying. If user is seller, then earned funds from selling." | GET `/api/v2/user/{userId}/balance` |
+| "Get All Invoices" | "Get all invoices, both finalized and unfinalized (with status clearly emphasized)." | GET `/api/v2/user/{userId}/invoices` |
+| "Get Invoice" | "Gets an invoices by its id." | GET `/api/v2/user/{userId}/invoices/{invoiceId}` |
+| "Generate Invoice" | "Creates an invoice to be used for selling. This is done when seller verbally agrees with user to sell a product and selects products/packages to be sold. This generation results in QR/NFC/Textual code used to finalize the invoice." | POST `/api/v2/user/{userId}/invoices/` |
+| "Finalize Invoice" | "Finalize invoice by its code (not UUID!). Triggers an automatic web socket message for seller to be notified of the transaction's outcome (successful/unsuccessful)." | PATCH `/api/v2/user/{userId}/invoices/{invoiceId}` |
+| "Delete Invoice" | "Delete an invoice if seller quits the selling process." | DELETE `/api/v2/user/{userId}/invoices/{invoiceId}` |
 
 ### 2.2 Product functions
+
 
 ### 2.3 User characteristics
 
