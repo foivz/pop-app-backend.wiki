@@ -110,8 +110,45 @@ _The web application uses endpoint that are going to be later defined as issues 
 
 ### 2.2 Product functions
 
+POP-App backend application consists of two sets of features: obligatory and additional.
+
+Obligatory features make for the core of the new application. Additional features are optional to implement after the obligatory ones are finished.
+
+#### 2.2.1 Obligatory features
+
+POP-App Backend provides an API for complete managing of a users-per-store-based marketplace. Such requirement includes:
+1. Registering - User can register a new account.
+2. Logging in - User can login and receive a secure JWT identifying token.
+17. Activating a user - Admin can activate a newly registered user right before they are able to access the application.
+16. Setting buyer's balance - Admin can set other buyer's wallet balance to be spent on buying.
+18. Creating a new event - Admin can create a new event.
+3. Changing role - User can choose between being a seller and a buyer at any given time.
+4. Creating a store - User can create a store which they will use to sell products and in which other store employees are going to be added.
+5. Selecting a store - User can select a store they belong to.
+6. Adding a product to a store - Seller can add a product with an optional image to their store.
+7. Editing a product - Seller can edit any added product.
+8. Removing a product from a store - Seller can remove products no longer being sold.
+9. Putting products inside a package with a discount - Seller can set a discount for a set of products.
+10. Editing a package without changing the products inside of it - Seller can rename a package.
+11. Removing a package - Seller can remove a package when it's no longer valid as a pack of products.
+12. Selling a product and/or a package - Seller can create an invoice for any number of products and/or packages on stock.
+13. Finalizing an invoice - Buyer can commit a transaction by finalizing an invoice created by a seller.
+14. Getting user's balance - Buyer can fetch remaining funds to buy with, seller can see store's earned funds.
+15. Getting all invoices - User can receive invoices that are related to them as buyers or to their store as sellers.
+
+#### 2.2.2 Additional features
+1. Getting all available products - Buyer can receive a list of available products other than those from their own store.
+2. Getting other users' profiles - User can look at other user's profile, their balance, their store.
+3. Getting other stores' information - User can receive some other store and its rank on the leaderboards to compare it with their own.
+4. Chatting with other users - User can find any other user and chat with them.
 
 ### 2.3 User characteristics
+Users of this back-end solution are programmers who are going to use the provided RESTful API on the POP-App frontend application.
+Users of the mobile front-end application are students of 3rd year of _Economy of entrepreneurship_ studies.
+Users of the web front-end application are teachers who set money for students in their buyer roles and monitor store's successes.
+
+Programmers who are going to be using the provided API are well-versed in RESTful architectural style and have access to this software's documentation.
+Both front-end user groups have good technological knowledge and now how to use their respective platforms. Teachers are taught on how to use the admin privileges.
 
 ### 2.4 Constraints
 
