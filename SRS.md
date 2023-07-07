@@ -137,10 +137,11 @@ POP-App Backend provides an API for complete managing of a users-per-store-based
 15. Getting all invoices - User can receive invoices that are related to them as buyers or to their store as sellers.
 
 #### 2.2.2 Additional features
-1. Getting all available products - Buyer can receive a list of available products other than those from their own store.
-2. Getting other users' profiles - User can look at other user's profile, their balance, their store.
-3. Getting other stores' information - User can receive some other store and its rank on the leaderboards to compare it with their own.
-4. Chatting with other users - User can find any other user and chat with them.
+1. Editing user info - User can change their information.
+2. Getting all available products - Buyer can receive a list of available products other than those from their own store.
+3. Getting other users' profiles - User can look at other user's profile, their balance, their store.
+4. Getting other stores' information - User can receive some other store and its rank on the leaderboards to compare it with their own.
+5. Chatting with other users - User can find any other user and chat with them.
 
 ### 2.3 User characteristics
 Users of this back-end solution are programmers who are going to use the provided RESTful API on the POP-App frontend application.
@@ -151,10 +152,18 @@ Programmers who are going to be using the provided API are well-versed in RESTfu
 Both front-end user groups have good technological knowledge and now how to use their respective platforms. Teachers are taught on how to use the admin privileges.
 
 ### 2.4 Constraints
+There are no constraints, but the application must absolutely NOT ever return a 500 code. Also, application needs to be available 100% of the time during the event's duration. Using Spring Boot hosted on a Tomcat server should take care of that.
+Since the expected users are students and teachers of limited technical knowledge, some of them might use their actual AAI LDAP user credentials. It is absolutely neccessary to prevent any harm to this data by encrypting the passwords using SHA 256 and 32 byte salt as soon as password is first sent to the server or a user updates a password.
+
+Admin's session should exist only for a time-restricted period.
 
 ### 2.5 Assumptions and dependencies
+This application depends on having a valid backend set up with working MySQL database. Port 80 needs to be port-forwarded to the application for application to receive user HTTP requests.
+The business rules of the application must not change. That includes: the role count, role changing, permissions of store's employees, product and package types.
 
 ## 3 Specific requirements
+
+The following requirements should be externally perceivable by users, operators, or other external systems. They are organized to maximize readability.
 
 ### 3.1 Functional requirements
 
