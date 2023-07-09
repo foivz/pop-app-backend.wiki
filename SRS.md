@@ -163,8 +163,12 @@ The business rules of the application must not change. That includes: the role c
 
 ## 3 Specific requirements
 
-The following requirements should be externally perceivable by users, operators, or other external systems. They are organized to maximize readability.
+The following requirements should be externally perceivable by users, operators, or other external systems. They are organized to maximize readability. This chapter was written with regards to _INCOSE Guide to Writing Requirements V3.1_.
 
 ### 3.1 Functional requirements
+| Identifier | FR-1 |
+| ---------- | ---- |
+| Claim | System shall enable registration to any person with access to the front-end application. |
+| Explanation | Registering enables user to access all of the service's endpoints. Registration is done using the following attributes: first name, last name, username, email, password. In order to complete a profile and log in, a user also needs to provide their role and a store name (either by selecting a store as a buyer or by creating a new one as a seller).
 
 ### 3.2 Non-Functional requirements
