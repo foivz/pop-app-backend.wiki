@@ -171,14 +171,14 @@ The following requirements should be externally perceivable by users, operators,
 | Identifier | FR-1 |
 | ---------- | ---- |
 | Claim | System shall enable registration to any person with access to the front-end application. |
-| Explanation | Registering enables user to access all of the service's endpoints. Registration is done using the following attributes: first name, last name, username, email, password. In order to complete a profile and log in, a user also needs to provide their role and a store name (either by selecting a store as a buyer or by creating a new one as a seller).
+| Explanation | Registering enables user to access all of the service's endpoints. Registration is done using the following attributes: first name, last name, username, email, password. Username valid only if more than 4 characters. Password is valid only if with more than 7 characters and with at least one number. In order to complete a profile and log in, a user also needs to provide their role and a store name (either by selecting a store as a buyer or by creating a new one as a seller).
 
 Error handling on FR-1:
-- If a user tries to submit a username that's less than 4 characters, an error code is sent: `101: ERR_USERNAME_INVALID`.
+- If a user tries to submit an invalid username, an error code is sent: `101: ERR_USERNAME_INVALID`.
 - If a user tries to submit a username that's already in use, an error code is sent: `102: ERR_USERNAME_USED`.
 - If a user tries to submit an email that's in an invalid format, an error code is sent: `103: ERR_EMAIL_INVALID`.
 - If a user tries to submit an email that's already in use, an error code is sent: `104: ERR_EMAIL_USED`.
-- If a user tries to submit a password with less than 7 characters and without at least one number, an error code is sent: `105: ERR_PASSWORD_INVALID`.
+- If a user tries to submit an invalid password, an error code is sent: `105: ERR_PASSWORD_INVALID`.
 - If a user tries to register with a role that is not valid: `106: ERR_ROLE_INVALID`.
 - If a seller tries to register a store's name with less than 4 characters: `107: ERR_STORENAME_INVALID`.
 - If a buyer tries to join a non-existant store: `108: ERR_STORE_NOT_AVAILABLE`.
@@ -213,6 +213,7 @@ Error handling on FR-3:
 - If a user with provided username does not exist: `301: ERR_USER_INVALID`.
 - If the user's passwords do not match up: `302: ERR_PASSWORD_INVALID`.
 - If the user is not yet accepted: `303: ERR_USER_NOT_ACCEPTED`.
+
 Warnings on FR-3:
 - If the user has not chosen their role yet: `304: WARN_USER_ROLE_NOT_SET`
 - If the user has not chosen their store yet: `305: WARN_USER_STORE_NOT_SET`
