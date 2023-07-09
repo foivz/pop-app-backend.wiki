@@ -251,8 +251,10 @@ If the JWT is not valid: `2: ERR_JWT_INVALID`.
 All response messages received from this service have the following format:
 - success: boolean
 - message: string
+
 _{if success == false}_
 - error_code: int
 - error_message: string
+
 _{if success == true}_
 - data: []
