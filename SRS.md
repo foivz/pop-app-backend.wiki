@@ -22,9 +22,9 @@ This chapter covers the problem domain.
 Application is based on interaction between users.
 
 Each user exists in a yearly event. Every piece of data that the users come in touch with is related to exactly one event - the currently set active event.
-In order to login after registering, a user must be approved by admin.
 
-User can have a role of admin or a normal user. Normal user either be an buyer or a seller at a given moment. It would be safe to say such a system has somewhat of a state-machine attributes - depending on a state (buyer/seller), backend responds differently at user's API requests.
+In order to login after registering, a user must be approved by admin.
+User can have a role of admin or a normal user. Normal user either be an buyer or a seller at a given moment. It would be safe to say such a system has somewhat of a state-machine attributes - depending on a state (buyer/seller), backend responds differently at user's API requests. Admins do not belong to stores, but can buy, so they can be imagined as buyers without stores.
 
 A a seller, user offers **products** and **packages of products** (discounted for quantity). As a buyer, user can buy products from other sellers. Transaction is made when a seller generates an invoice and the buyer finalizes it. Finalization of an invoice takes the amount from the seller and the money from the buyer, triggering a web socket message to the seller.
 
@@ -77,6 +77,7 @@ _The web application uses endpoint that are going to be later defined as issues 
 | ---- | ------- | -------- |
 | _Login User_                           |       Login a user in the application / get valid JWT.          | POST `/api/v2/users/login` |
 | _Register User_                        |       Register a user by using user's main defining attributes  | POST `/api/v2/users` |
+| _Accept User_                          |       **ADMIN ONLY**: Accept a registered user and thereby enable them to log in. | PATCH `/api/v2/users/{userId}/accepted` |
 | _Set Role_                             |       Dynamically change role. It is already explained in 1.2.1 that changing role works similiar to changing a state of a state machine. API behaves differently for a buyer and a seller. | PATCH `/api/v2/users/{userId}/role` |
 | _Assign a Role to a User_              |       Assigns a starting role to a user. If a user is a seller, also sets the new store with chosen name and makes the user a store owner. If user is assigned a buyer role, an existing store name needs to be passed.      | POST `/api/v2/users/{userId}/role` |
 | - | - | - |
@@ -166,9 +167,91 @@ The business rules of the application must not change. That includes: the role c
 The following requirements should be externally perceivable by users, operators, or other external systems. They are organized to maximize readability. This chapter was written with regards to _INCOSE Guide to Writing Requirements V3.1_.
 
 ### 3.1 Functional requirements
+
 | Identifier | FR-1 |
 | ---------- | ---- |
 | Claim | System shall enable registration to any person with access to the front-end application. |
 | Explanation | Registering enables user to access all of the service's endpoints. Registration is done using the following attributes: first name, last name, username, email, password. In order to complete a profile and log in, a user also needs to provide their role and a store name (either by selecting a store as a buyer or by creating a new one as a seller).
 
+Error handling on FR-1:
+- If a user tries to submit a username that's less than 4 characters, an error code is sent: `101: ERR_USERNAME_INVALID`.
+- If a user tries to submit a username that's already in use, an error code is sent: `102: ERR_USERNAME_USED`.
+- If a user tries to submit an email that's in an invalid format, an error code is sent: `103: ERR_EMAIL_INVALID`.
+- If a user tries to submit an email that's already in use, an error code is sent: `104: ERR_EMAIL_USED`.
+- If a user tries to submit a password with less than 7 characters and without at least one number, an error code is sent: `105: ERR_PASSWORD_INVALID`.
+- If a user tries to register with a role that is not valid: `106: ERR_ROLE_INVALID`.
+- If a seller tries to register a store's name with less than 4 characters: `107: ERR_STORENAME_INVALID`.
+- If a buyer tries to join a non-existant store: `108: ERR_STORE_NOT_AVAILABLE`.
+- If a user tries to register a store as a buyer: `109: ERR_BUYER_CANNOT_CREATE_STORE`.
+- If a user tries to join a store as a seller: `110: ERR_SELLER_CANNOT_JOIN_STORE`.
+- If a user tries to log in without being accepted: `111: ERR_NOT_ACCEPTED`.
+
+
+***
+
+
+| Identifier | FR-2 |
+| ---------- | ---- |
+| Claim | System shall enable changing of accepted status of the registered user to users logged in as the Admin role. |
+| Explanation | After registration, every user must first wait until the user with a Admin role accepts them. Accepting is done when a user with role Admin submits a registered user's username as a parameter for acceptance. Accepted user can log in afterwards. Acceptance can also be taken away when a user is _declined_ so that a user can no longer log in. It's switchable by any admin.
+
+Error handling on FR-2:
+- If an Admin tries to accept or decline a user that doesn't exist: `201: ERR_USER_INVALID`.
+- If an Admin tries to accept a user that was already accepted: `202: ERR_USER_ALREADY_ACCEPTED`.
+- If an Admin tries to decline a user that was already declined: `203: ERR_USER_ALREADY_ACCEPTED`.
+
+
+***
+
+
+| Identifier | FR-3 |
+| ---------- | ---- |
+| Claim | System shall enable logging in to the registered user accepted by the admin. |
+| Explanation | Logging in requires a valid username or password and provides a JWT token that's valid for 60 seconds. JWT payload contains the user's ID. Response from logging in includes the following data: user's id, first name, last name, username, email, current role as a string, balance, store id, store name.
+
+Error handling on FR-3:
+- If a user with provided username does not exist: `301: ERR_USER_INVALID`.
+- If the user's passwords do not match up: `302: ERR_PASSWORD_INVALID`.
+- If the user is not yet accepted: `303: ERR_USER_NOT_ACCEPTED`.
+Warnings on FR-3:
+- If the user has not chosen their role yet: `304: WARN_USER_ROLE_NOT_SET`
+- If the user has not chosen their store yet: `305: WARN_USER_STORE_NOT_SET`
+
+
+
+***
+
+
+| Identifier | FR-3 |
+| ---------- | ---- |
+| Claim | TODO |
+| Explanation | TODO
+
+Error handling on FR-4:
+- TODO
+
 ### 3.2 Non-Functional requirements
+
+All communication from and to this API is in the JSON message format.
+
+All errors have an error code and a prefix:
+- ERR = Error. Request failed.
+Other message prefixes can be:
+- WARN = Warning. Request succeeded, but action required.
+- INFO = Information. Request succeeded, but pay attention.
+
+All request messages except the login and register ones provide a JWT as `Authorization` key in the request header with format: `Bearer {token}`
+
+#### 3.2.1 Error handling for JWTs
+If the JWT has expired: `1: ERR_JWT_EXPIRED`.
+If the JWT is not valid: `2: ERR_JWT_INVALID`.
+
+#### 3.2.2 API Response specification
+All response messages received from this service have the following format:
+- success: boolean
+- message: string
+_{if success == false}_
+- error_code: int
+- error_message: string
+_{if success == true}_
+- data: []
