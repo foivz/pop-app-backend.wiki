@@ -168,6 +168,8 @@ The following requirements should be externally perceivable by users, operators,
 
 ### 3.1 Functional requirements
 
+#### FR-1
+
 | Identifier | FR-1 |
 | ---------- | ---- |
 | Claim | System shall enable registration to any person with access to the front-end application. |
@@ -184,6 +186,7 @@ Error handling on FR-1:
 
 ***
 
+#### FR-2
 
 | Identifier | FR-2 |
 | ---------- | ---- |
@@ -198,6 +201,7 @@ Error handling on FR-2:
 
 ***
 
+#### FR-3
 
 | Identifier | FR-3 |
 | ---------- | ---- |
@@ -215,6 +219,7 @@ Warnings on FR-3:
 
 ***
 
+#### FR-4
 
 | Identifier | FR-4 |
 | ---------- | ---- |
@@ -228,6 +233,7 @@ Error handling on FR-4:
 
 ***
 
+#### FR-5
 
 | Identifier | FR-5 |
 | ---------- | ---- |
