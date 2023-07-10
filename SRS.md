@@ -171,7 +171,7 @@ The following requirements should be externally perceivable by users, operators,
 | Identifier | FR-1 |
 | ---------- | ---- |
 | Claim | System shall enable registration to any person with access to the front-end application. |
-| Explanation | Registering enables user to access all of the service's endpoints. Registration is done using the following attributes: first name, last name, username, email, password. Username valid only if more than 4 characters. Password is valid only if with more than 7 characters and with at least one number. In order to complete a profile and log in, a user also needs to provide their role and a store name (either by selecting a store as a buyer or by creating a new one as a seller).
+| Explanation | Registering enables user to access all of the service's endpoints. Registration is done using the following attributes: first name, last name, username, email, password, role. Username valid only if more than 4 characters. Password is valid only if with more than 7 characters and with at least one number. In order to complete the registration, a user also needs to provide their role which can either be "buyer" or "seller". *Admin role CANNOT be selected nor set by using the implementation behind this requirement!* Later, a store needs to be selected (either by selecting a store as a buyer or by creating a new one as a seller, see FR-4 and FR-5 for reference).
 
 Error handling on FR-1:
 - If a user tries to submit an invalid username, an error code is sent: `101: ERR_USERNAME_INVALID`.
@@ -180,11 +180,6 @@ Error handling on FR-1:
 - If a user tries to submit an email that's already in use, an error code is sent: `104: ERR_EMAIL_USED`.
 - If a user tries to submit an invalid password, an error code is sent: `105: ERR_PASSWORD_INVALID`.
 - If a user tries to register with a role that is not valid: `106: ERR_ROLE_INVALID`.
-- If a seller tries to register a store's name with less than 4 characters: `107: ERR_STORENAME_INVALID`.
-- If a buyer tries to join a non-existant store: `108: ERR_STORE_NOT_AVAILABLE`.
-- If a user tries to register a store as a buyer: `109: ERR_BUYER_CANNOT_CREATE_STORE`.
-- If a user tries to join a store as a seller: `110: ERR_SELLER_CANNOT_JOIN_STORE`.
-- If a user tries to log in without being accepted: `111: ERR_NOT_ACCEPTED`.
 
 
 ***
@@ -193,12 +188,12 @@ Error handling on FR-1:
 | Identifier | FR-2 |
 | ---------- | ---- |
 | Claim | System shall enable changing of accepted status of the registered user to users logged in as the Admin role. |
-| Explanation | After registration, every user must first wait until the user with a Admin role accepts them. Accepting is done when a user with role Admin submits a registered user's username as a parameter for acceptance. Accepted user can log in afterwards. Acceptance can also be taken away when a user is _declined_ so that a user can no longer log in. It's switchable by any admin.
+| Explanation | After registration, every user must first wait until the user with a Admin role accepts them. Accepting is done when a user with role Admin submits a registered user's username as a parameter for acceptance. Accepted user can log in afterwards. Acceptance can also be taken away when a user is _deactivated_ so that a user can no longer log in. It's switchable by any admin.
 
 Error handling on FR-2:
 - If an Admin tries to accept or decline a user that doesn't exist: `201: ERR_USER_INVALID`.
-- If an Admin tries to accept a user that was already accepted: `202: ERR_USER_ALREADY_ACCEPTED`.
-- If an Admin tries to decline a user that was already declined: `203: ERR_USER_ALREADY_ACCEPTED`.
+- If an Admin tries to accept a user that was already accepted: `202: ERR_ALREADY_ACCEPTED`.
+- If an Admin tries to deactivate a user that was already deactivated: `203: ERR_ALREADY_DEACTIVATED`.
 
 
 ***
@@ -207,31 +202,50 @@ Error handling on FR-2:
 | Identifier | FR-3 |
 | ---------- | ---- |
 | Claim | System shall enable logging in to the registered user accepted by the admin. |
-| Explanation | Logging in requires a valid username or password and provides a JWT token that's valid for 60 seconds. JWT payload contains the user's ID. Response from logging in includes the following data: user's id, first name, last name, username, email, current role as a string, balance, store id, store name.
+| Explanation | Logging in requires a valid username or password and provides a JWT token that's valid for 60 seconds. JWT payload contains the user's ID. Response from logging in includes the following data: user's id, first name, last name, username, email, current role as a string (either `buyer`, `seller` or `admin`), balance. If logged in user is not an admin, the response also contains store's id and the store's name.
 
 Error handling on FR-3:
 - If a user with provided username does not exist: `301: ERR_USER_INVALID`.
 - If the user's passwords do not match up: `302: ERR_PASSWORD_INVALID`.
-- If the user is not yet accepted: `303: ERR_USER_NOT_ACCEPTED`.
+- If a user tries to log in without being accepted: `303: ERR_NOT_ACCEPTED`.
 
 Warnings on FR-3:
-- If the user has not chosen their role yet: `304: WARN_USER_ROLE_NOT_SET`
-- If the user has not chosen their store yet: `305: WARN_USER_STORE_NOT_SET`
-
+- If the user has not chosen their store yet: `304: WARN_STORE_NOT_SET`
 
 
 ***
 
 
-| Identifier | FR-3 |
+| Identifier | FR-4 |
 | ---------- | ---- |
-| Claim | TODO |
-| Explanation | TODO
+| Claim | System shall enable creating stores to the sellers. |
+| Explanation | A normal (non-Admin) user can be create a store after registration and before acceptance. After choosing the role `seller`, the user can apply a store name which, if untaken, becomes a new store. Each store is defined by its ID, unique name, employees, products/packages and its funds/balance. User must be in the `seller` role to create a store.
 
 Error handling on FR-4:
-- TODO
+- If a seller tries to register a store's name with less than 4 characters: `107: ERR_STORENAME_INVALID`.
+- If a user tries to join a store as a seller: `110: ERR_SELLER_CANNOT_JOIN_STORE`.
+
+
+***
+
+
+| Identifier | FR-5 |
+| ---------- | ---- |
+| Claim | System shall enable store assignment to the user that is registered. |
+| Explanation | A normal (non-Admin) user can be assigned a store after registration and acceptance. When assigned a store, the user chooses between being a seller in that store or a buyer when interacting with another store's employees. User must be in the `buyer` role to be assigned a store.
+
+Error handling on FR-5:
+- If a buyer tries to join a non-existant store: `108: ERR_STORE_NOT_AVAILABLE`.
+- If a user tries to register a store as a buyer: `109: ERR_BUYER_CANNOT_CREATE_STORE`.
+
+
+***
+
+_To be continued..._
 
 ### 3.2 Non-Functional requirements
+
+#### 3.2.1 Communication
 
 All communication from and to this API is in the JSON message format.
 
@@ -243,11 +257,11 @@ Other message prefixes can be:
 
 All request messages except the login and register ones provide a JWT as `Authorization` key in the request header with format: `Bearer {token}`
 
-#### 3.2.1 Error handling for JWTs
+##### 3.2.1.1 Error handling for JWTs
 If the JWT has expired: `1: ERR_JWT_EXPIRED`.
 If the JWT is not valid: `2: ERR_JWT_INVALID`.
 
-#### 3.2.2 API Response specification
+##### 3.2.1.2 API Response specification
 All response messages received from this service have the following format:
 - success: boolean
 - message: string
@@ -258,3 +272,8 @@ _{if success == false}_
 
 _{if success == true}_
 - data: []
+
+#### 3.2.2 Changing the user's role
+_Doesn't include Admin users._
+A normal user can change a role at any given moment. Changing the user's role also affects the way other APIs work.
+When the user's role changes, his balance is fetched differently, products are fetched differently... All of this is described in more detail in [2.1.2 Endpoints](https://github.com/foivz/pop-app-backend/wiki/SRS#212-endpoints).
