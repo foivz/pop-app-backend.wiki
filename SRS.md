@@ -247,7 +247,7 @@ Error handling on FR-4:
 Error handling on FR-5:
 - If a buyer tries to join a non-existant store: `501: ERR_STORE_NOT_AVAILABLE`.
 - If a user tries to register a store as a buyer: `502: ERR_BUYER_CANNOT_CREATE_STORE`.
-
+- If a buyer tries to join a store, but is already assigned to one: `503: ERR_BUYER_ALREADY_HAS_STORE`.
 
 ***
 
