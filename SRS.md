@@ -77,7 +77,7 @@ _The web application uses endpoint that are going to be later defined as issues 
 | ---- | ------- | -------- |
 | _Login User_                           |       Login a user in the application / get valid JWT.          | POST `/api/v2/users/login` |
 | _Register User_                        |       Register a user by using user's main defining attributes  | POST `/api/v2/users` |
-| _Accept User_                          |       **ADMIN ONLY**: Accept a registered user and thereby enable them to log in. | PATCH `/api/v2/users/{userId}/accepted` |
+| _Activate/Deactivate User_             |       **ADMIN ONLY**: Activate a registered user to accept them and thereby enable them to log in. Deactivate a user to deny their account from logging in. | PATCH `/api/v2/users/{userId}/activated` |
 | _Set Role_                             |       Dynamically change role. It is already explained in 1.2.1 that changing role works similiar to changing a state of a state machine. API behaves differently for a buyer and a seller. | PATCH `/api/v2/users/{userId}/role` |
 | _Assign a Role to a User_              |       Assigns a starting role to a user. If a user is a seller, also sets the new store with chosen name and makes the user a store owner. If user is assigned a buyer role, an existing store name needs to be passed.      | POST `/api/v2/users/{userId}/role` |
 | - | - | - |
@@ -190,12 +190,12 @@ Error handling on FR-1:
 
 | Identifier | FR-2 |
 | ---------- | ---- |
-| Claim | System shall enable changing of accepted status of the registered user to users logged in as the Admin role. |
-| Explanation | After registration, every user must first wait until the user with a Admin role accepts them. Accepting is done when a user with role Admin submits a registered user's username as a parameter for acceptance. Accepted user can log in afterwards. Acceptance can also be taken away when a user is _deactivated_ so that a user can no longer log in. It's switchable by any admin.
+| Claim | System shall enable changing of _activated_ status of the registered user to users logged in as the Admin role. |
+| Explanation | After registration, every user must first wait until the user with a Admin role accepts/activates them. Activating is done when a user with role Admin submits a registered user's username as a parameter for activation. Activated/Accepted user can log in afterwards. Acceptance can also be taken away when a user is _deactivated_ so that a user can no longer log in. It's switchable by any admin.
 
 Error handling on FR-2:
-- If an Admin tries to accept or decline a user that doesn't exist: `201: ERR_USER_INVALID`.
-- If an Admin tries to accept a user that was already accepted: `202: ERR_ALREADY_ACCEPTED`.
+- If an Admin tries to activate or deactivate a user that doesn't exist: `201: ERR_USER_INVALID`.
+- If an Admin tries to activate a user that was already activated: `202: ERR_ALREADY_ACTIVATED`.
 - If an Admin tries to deactivate a user that was already deactivated: `203: ERR_ALREADY_DEACTIVATED`.
 
 
@@ -205,13 +205,13 @@ Error handling on FR-2:
 
 | Identifier | FR-3 |
 | ---------- | ---- |
-| Claim | System shall enable logging in to the registered user accepted by the admin. |
+| Claim | System shall enable logging in to the registered user activated by the admin. |
 | Explanation | Logging in requires a valid username or password and provides a JWT token that's valid for 60 seconds. JWT payload contains the user's ID. Response from logging in includes the following data: user's id, first name, last name, username, email, current role as a string (either `buyer`, `seller` or `admin`), balance. If logged in user is not an admin, the response also contains store's id and the store's name.
 
 Error handling on FR-3:
 - If a user with provided username does not exist: `301: ERR_USER_INVALID`.
 - If the user's passwords do not match up: `302: ERR_PASSWORD_INVALID`.
-- If a user tries to log in without being accepted: `303: ERR_NOT_ACCEPTED`.
+- If a registered user tries to log in without being activated: `303: ERR_NOT_ACTIVATED`.
 
 Warnings on FR-3:
 - If the user has not chosen their store yet: `304: WARN_STORE_NOT_SET`
@@ -224,7 +224,7 @@ Warnings on FR-3:
 | Identifier | FR-4 |
 | ---------- | ---- |
 | Claim | System shall enable creating stores to the sellers. |
-| Explanation | A normal (non-Admin) user can be create a store after registration and before acceptance. After choosing the role `seller`, the user can apply a store name which, if untaken, becomes a new store. Each store is defined by its ID, unique name, employees, products/packages and its funds/balance. User must be in the `seller` role to create a store.
+| Explanation | A normal (non-Admin) user can be create a store after registration and before activation. After choosing the role `seller`, the user can apply a store name which, if untaken, becomes a new store. Each store is defined by its ID, unique name, employees, products/packages and its funds/balance. User must be in the `seller` role to create a store.
 
 Error handling on FR-4:
 - If a seller tries to register a store's name with less than 4 characters: `107: ERR_STORENAME_INVALID`.
@@ -238,7 +238,7 @@ Error handling on FR-4:
 | Identifier | FR-5 |
 | ---------- | ---- |
 | Claim | System shall enable store assignment to the user that is registered. |
-| Explanation | A normal (non-Admin) user can be assigned a store after registration and acceptance. When assigned a store, the user chooses between being a seller in that store or a buyer when interacting with another store's employees. User must be in the `buyer` role to be assigned a store.
+| Explanation | A normal (non-Admin) user can be assigned a store after registration and activation. When assigned a store, the user chooses between being a seller in that store or a buyer when interacting with another store's employees. User must be in the `buyer` role to be assigned a store.
 
 Error handling on FR-5:
 - If a buyer tries to join a non-existant store: `108: ERR_STORE_NOT_AVAILABLE`.
