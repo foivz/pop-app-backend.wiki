@@ -227,8 +227,8 @@ Warnings on FR-3:
 | Explanation | A normal (non-Admin) user can be create a store after registration and before activation. After choosing the role `seller`, the user can apply a store name which, if untaken, becomes a new store. Each store is defined by its ID, unique name, employees, products/packages and its funds/balance. User must be in the `seller` role to create a store.
 
 Error handling on FR-4:
-- If a seller tries to register a store's name with less than 4 characters: `107: ERR_STORENAME_INVALID`.
-- If a user tries to join a store as a seller: `110: ERR_SELLER_CANNOT_JOIN_STORE`.
+- If a seller tries to register a store's name with less than 4 characters: `401: ERR_STORENAME_INVALID`.
+- If a user tries to join a store as a seller: `402: ERR_SELLER_CANNOT_JOIN_STORE`.
 
 
 ***
@@ -241,8 +241,8 @@ Error handling on FR-4:
 | Explanation | A normal (non-Admin) user can be assigned a store after registration and activation. When assigned a store, the user chooses between being a seller in that store or a buyer when interacting with another store's employees. User must be in the `buyer` role to be assigned a store.
 
 Error handling on FR-5:
-- If a buyer tries to join a non-existant store: `108: ERR_STORE_NOT_AVAILABLE`.
-- If a user tries to register a store as a buyer: `109: ERR_BUYER_CANNOT_CREATE_STORE`.
+- If a buyer tries to join a non-existant store: `501: ERR_STORE_NOT_AVAILABLE`.
+- If a user tries to register a store as a buyer: `502: ERR_BUYER_CANNOT_CREATE_STORE`.
 
 
 ***
