@@ -233,7 +233,7 @@ Warnings on FR-3:
 Error handling on FR-4:
 - If a seller tries to register a store's name with less than 4 characters: `401: ERR_STORENAME_INVALID`.
 - If a user tries to join a store as a seller: `402: ERR_SELLER_CANNOT_JOIN_STORE`.
-
+- If a seller tries to create a store, but is already assigned to one: `403: ERR_SELLER_ALREADY_HAS_STORE`.
 
 ***
 
