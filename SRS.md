@@ -79,6 +79,7 @@ _The web application uses endpoint that are going to be later defined as issues 
 | _Register User_                        |       Register a user by using user's main defining attributes  | POST `/api/v2/users` |
 | _Activate/Deactivate User_             |       **ADMIN ONLY**: Activate a registered user to accept them and thereby enable them to log in. Deactivate a user to deny their account from logging in. | PATCH `/api/v2/users/{userId}/activated` |
 | _Set Role_                             |       Dynamically change role. It is already explained in 1.2.1 that changing role works similiar to changing a state of a state machine. API behaves differently for a buyer and a seller. | PATCH `/api/v2/users/{userId}/role` |
+| _Assign a Store_                       |       Assign employee to store.   | PATCH `/api/v2/user/{userId}/store` |
 | - | - | - |
 | _Get Wallet Balance_                   |       Get current balance state of the user. If user is buyer, then remaining funds for buying. If user is seller, then earned funds from selling.           | GET `/api/v2/balance` |
 | _Set Wallet Balance_                   |       **ADMIN ONLY**: Set balance state of the buyer user. If user is seller, the funds they use as a buyer get updated.                                     | POST `/api/v2/balance` |
@@ -87,7 +88,6 @@ _The web application uses endpoint that are going to be later defined as issues 
 | _Get All Stores_                       |       **BUYER ONLY**: Get all stores to be selected by a newly registered buyer.              | GET `/api/v2/stores` |
 | _Get One Store_                        |       Get a store using its id.                                                               | GET `/api/v2/stores/{storeId}` |
 | _Get One Store's Id By Name_           |       Get a store id using its name. This endpoint serves only to optimize the app.           | GET `/api/v2/stores/{storeName}` |
-| _Assign a Store_                       |       Assign employees (1+) to a store.                                                               | POST `/api/v2/stores/{storeId}/users` |
 | - | - | - |
 | _Get Products_                         |       If user is a seller - get a list of products belonging to a seller. If user is a buyer - get a list of products that a buyer has access to (all available except those in their own store)      | GET `/api/v2/products` |
 | _Add New Product_                      |       **SELLER ONLY**: Add new product. If no sent image, default image is going to be used.     | POST `/api/v2/products` |
