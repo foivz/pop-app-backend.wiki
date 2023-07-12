@@ -251,7 +251,137 @@ Error handling on FR-5:
 
 ***
 
-_To be continued..._
+#### FR-6
+
+| Identifier | FR-6 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-6:
+- If (...): `601: ERR_`.
+
+***
+
+#### FR-7
+
+| Identifier | FR-7 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-7:
+- If (...): `701: ERR_`.
+
+***
+
+#### FR-8
+
+| Identifier | FR-8 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-8:
+- If (...): `801: ERR_`.
+
+***
+
+#### FR-9
+
+| Identifier | FR-9 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-9:
+- If (...): `901: ERR_`.
+
+***
+
+#### FR-10
+
+| Identifier | FR-10 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-10:
+- If (...): `1001: ERR_`.
+
+***
+
+#### FR-11
+
+| Identifier | FR-11 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-11:
+- If (...): `1101: ERR_`.
+
+***
+
+#### FR-12
+
+| Identifier | FR-12 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-12:
+- If (...): `1201: ERR_`.
+
+***
+
+#### FR-13
+
+| Identifier | FR-13 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-13:
+- If (...): `1301: ERR_`.
+
+***
+
+#### FR-14
+
+| Identifier | FR-14 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-14:
+- If (...): `1401: ERR_`.
+
+***
+
+#### FR-15
+
+| Identifier | FR-15 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-15:
+- If (...): `1501: ERR_`.
+
+***
+
+#### FR-16
+
+| Identifier | FR-16 |
+| ---------- | ---- |
+| Claim | System shall enable . |
+| Explanation | .
+
+Error handling on FR-16:
+- If (...): `1601: ERR_`.
+
+***
 
 ### 3.2 Non-Functional requirements
 
