@@ -30,7 +30,9 @@ A a seller, user offers **products** and **packages of products** (discounted fo
 
 User who registers as a seller opens a store and is considered the store's owner. Every buyer must belong to a store which they pick during registration. When a buyer switches to a seller role for their own store, they can only access the store's balance. All users in a store share this same store's "wallet" and each store starts with no money. It makes money by selling. Buyers are initialized with 0 funds, but are set funds via web app - funds which they can spend on items. User in a seller state can not buy - seller can only sell products to other buyers.
 
-A user can be registered without a role and a store. However, in that case, they cannot log in until their role/store is set.
+A user can be registered without a store. However, in that case, they cannot log in until 
+- _seller_ - they create a store
+- _buyer_ - their store is assigned to them.
 
 ### 1.3 Defnitions, acronyms, and abbreviations
 **PHP** - _interpreted, weakly typed programming language_
