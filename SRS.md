@@ -271,11 +271,11 @@ Error handling on FR-6:
 | Identifier | FR-7 |
 | ---------- | ---- |
 | Claim | System shall enable activating events to users with the Admin role. |
-| Explanation | Admin can activate an event by using its ID number. Only one event can be active at a time. All users except admins are tied to only one event, which means that users can log in only when their event is active. When a user registers, they are connected to currently active event. Same goes for create operations for stores, products and packages. Only admins are not related to any event.
+| Explanation | Admin can activate an event by using its ID number. Only one event can be active at a time. All users except admins are tied to only one event, which means that users can log in only when their event is active. When a user registers, they are connected to currently active event. Same goes for create operations for stores, products and packages. Only admins are not related to any event and operate across all events.
 
 Error handling on FR-7:
-- If the event with given ID does not exist: `601: ERR_EVENT_NON_EXISTENT`.
-- If the event is already active: `602: ERR_EVENT_ALREADY_ACTIVE`.
+- If the event with given ID does not exist: `701: ERR_EVENT_NON_EXISTENT`.
+- If the event is already active: `702: ERR_EVENT_ALREADY_ACTIVE`.
 
 ***
 
