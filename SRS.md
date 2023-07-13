@@ -212,7 +212,7 @@ Error handling on FR-2:
 | Identifier | FR-3 |
 | ---------- | ---- |
 | Claim | System shall enable logging in to the registered user activated by the admin. |
-| Explanation | Logging in requires a valid username or password and provides a JWT token that's valid for 60 seconds. JWT payload contains the user's ID. Response from logging in includes the following data: user's id, first name, last name, username, email, current role as a string (either `buyer`, `seller` or `admin`), balance. If logged in user is not an admin, the response also contains store's id and the store's name.
+| Explanation | Logging in requires a valid username or password and provides a JWT token that's valid for 60 seconds. JWT payload contains the user's ID. Response from logging in includes the following data: user's id, first name, last name, username, email, current role as a string (either `buyer`, `seller` or `admin`), balance. If logged in user is not an admin, the response also contains store's id and the store's name. **It is very important to note:** normal/non-admin user can **only** log in to event in which they have been registered!
 
 Error handling on FR-3:
 - If a user with provided username does not exist: `301: ERR_USER_INVALID`.
