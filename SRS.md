@@ -310,11 +310,18 @@ Error handling on FR-9:
 
 | Identifier | FR-10 |
 | ---------- | ---- |
-| Claim | System shall enable . |
-| Explanation | .
+| Claim | System shall enable users to add products to their assigned store when in `seller` role. |
+| Explanation | Products are items being sold. Each product belongs to a single store. Only the store's employees (activated users with assigned stores and with role `seller`) can add new products to their store. Product is defined by name, description, price and quantity on storage. A product can be added with or without an image. Product name is invalid if its name consists of zero letters (e.g. only emojis or whitespaces), or of over 50 characters. Product description is invalid if less than 100 characters or if it consists of zero letters. Price is invalid if equal or less than zero. Quantity cannot be negative. If added without an image, a default image is used. [Default image is defined in the Appended resources](https://github.com/foivz/pop-app-backend/wiki/Appended-resources#default-product-image) part of the documentation. (It features a camera on a red background with a single-stroke crossed sign atop of it.) Default image is in the "img" folder of the root of the application. That folder contains all product images sorted in folders named after the event ids. Uploaded image cannot have less than 10 KB in size. Image cannot have more than 200 KB in size. If the uploaded image exceeds that size, it is resized automatically to come as close as possible to that size, +-50KB. It is stored with the filename in following string format: `./img/{0}/img_{1}_{2}_{3}_{4}.png`, _where 0=eventId, 1=productId, 2=productStore, 3=uploaderId, 4=datetime in format "14:37:15_13-07-2023"_.
 
 Error handling on FR-10:
-- If (...): `1001: ERR_`.
+- If user adds a product with the name already used by their or by another store: `1001: ERR_NAME_IN_USE`.
+- If user adds a product with an invalid name: `1002: ERR_NAME_INVALID`.
+- If user adds a product with an invalid description: `1003: ERR_DESCRIPTION_INVALID`.
+- If user adds a product with an invalid price: `1004: ERR_PRICE_INVALID`.
+- If user adds a product with an invalid quantity: `1005: ERR_QUANTITY_INVALID`.
+
+Warnings on FR-10:
+- If user adds a product without an image: `1006: WARN_DEFAULT_IMAGE_SET`.
 
 ***
 
