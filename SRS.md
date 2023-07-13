@@ -283,11 +283,12 @@ Error handling on FR-7:
 
 | Identifier | FR-8 |
 | ---------- | ---- |
-| Claim | System shall enable . |
-| Explanation | .
+| Claim | System shall enable users with the Admin role to set a buyer's balance. |
+| Explanation | Every buyer needs a starting balance to start buying. Admin gets to choose how high to set a balance to each individual user or to bulk of users. Balance is an integer, but the two last digits represent cents. Note that funds are not euros, but figurative "POP" currency. However, that detail shouldn't be emphasized anywhere but the front-end. This requirement requires admin to be able to set funds to a single user as well as a list of users at the same time, to the same currency. When balance is set to the `seller` user, the amount **does not** go to user's store - rather, it goes into the user's personal funds for when the user switches to `buyer` role.
 
 Error handling on FR-8:
-- If (...): `801: ERR_`.
+- If balance is over 9999.99 POP (balance > 999999): `801: ERR_AMOUNT_TOO_LARGE`.
+- If balance is less than 0: `802: ERR_AMOUNT_CANNOT_BE_NEGATIVE`
 
 ***
 
