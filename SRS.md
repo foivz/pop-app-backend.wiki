@@ -258,7 +258,11 @@ Error handling on FR-5:
 | Identifier | FR-6 |
 | ---------- | ---- |
 | Claim | System shall enable creating events to users with the Admin role. |
-| Explanation | Admin can create a new event. Each event is defined by `id` and `name`. An event encompasses users from one year with their respective products, packages and stores. All users except admins are tied to only one event. When a user registers, they are connected to currently active event.
+| Explanation | Admin can create a new event. New event is defined by its name and date created. There is also an `is_active` attribute in the database, but it is false by default. An event encompasses users from one year with their respective products, packages and stores. All users except admins are tied to only one event. When a user registers, they are connected to currently active event.
+
+Error handling on FR-6:
+- If the name of the new event has less than 5 characters: `601: ERR_EVENT_NAME_IN_USE`.
+- If the name of the new event is already in use: `602: ERR_EVENT_NAME_IN_USE`.
 
 ***
 
@@ -267,10 +271,11 @@ Error handling on FR-5:
 | Identifier | FR-7 |
 | ---------- | ---- |
 | Claim | System shall enable activating events to users with the Admin role. |
-| Explanation | Admin can activate an event. Only one event can be active at a time. An event encompasses users from one year with their respective products, packages and stores. All users except admins are tied to only one event. When a user registers, they are connected to currently active event..
+| Explanation | Admin can activate an event by using its ID number. Only one event can be active at a time. All users except admins are tied to only one event, which means that users can log in only when their event is active. When a user registers, they are connected to currently active event. Same goes for create operations for stores, products and packages. Only admins are not related to any event.
 
 Error handling on FR-7:
-- If (...): `701: ERR_`.
+- If the event with given ID does not exist: `601: ERR_EVENT_NON_EXISTENT`.
+- If the event is already active: `602: ERR_EVENT_ALREADY_ACTIVE`.
 
 ***
 
