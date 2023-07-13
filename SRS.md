@@ -1,20 +1,20 @@
-# System Requirements Specification for POP-App Backend application
+# System Requirements Specification for POP-App Back-end application
 
-This project's aim is to write a new backend for the POP-App project.
+This project's aim is to write a new back-end for the POP-App project.
 
 ## 1. Introduction
 ### 1.1 Purpose
-This document serves to specify system requirements for software that's meant to track one's finances. Requirements specification is based on an already existing, obsolete PHP application. Such specification clearifies the functionality of the future application, making it easier to establish Issues and set up TDD for the new project.
+This document serves to specify system requirements for software that's meant to track one's finances. Requirements specification is based on an already existing, obsolete PHP application. Such specification clarifies the functionality of the future application, making it easier to establish Issues and set up TDD for the new project.
 This specification will serve original developers as well as any future developers, possibly even students who would maintain it in the future.
 
 The structure of the document is based on the _IEEE 830-1998 Recommended Practice for Software Requirements Specifications_ document, although it is written with some modifications.
 
 ### 1.2 Scope
-New software product is going to be named "POP-App Backend".
+New software product is going to be named "POP-App Back-end".
 
 This software will provide an HTTP RESTful web service based on JSON body messages and JWT tokens for managing the infrastructure of a trading application. It is going to access the database using the ORM, get the required data and return it. It is not going to provide the HTML/JS/CSS of a web application.
 
-The original PHP application was extremely poorly written in 2019. Previous application failed to implement proper RESTful standard, failed to use standard Gitflow, crashed regulary, was based on simple PHP scripts and parsing POST arrays - even used PHP statements! This application aims to remedy all of these errors. Furthermore, it aims to be easily extendable, something previous application was completely opposite of.
+The original PHP application was extremely poorly written in 2019. Previous application failed to implement proper RESTful standard, failed to use standard Gitflow, crashed regularly, was based on simple PHP scripts and parsing POST arrays - even used PHP statements! This application aims to remedy all of these errors. Furthermore, it aims to be easily extendable, something previous application was completely opposite of.
 
 #### 1.2.1 Problem domain
 This chapter covers the problem domain.
@@ -24,7 +24,7 @@ Application is based on interaction between users.
 Each user exists in a yearly event. Every piece of data that the users come in touch with is related to exactly one event - the currently set active event.
 
 In order to login after registering, a user must be approved by admin.
-User can have a role of admin or a normal user. Normal user either be an buyer or a seller at a given moment. It would be safe to say such a system has somewhat of a state-machine attributes - depending on a state (buyer/seller), backend responds differently at user's API requests. Admins do not belong to stores, but can buy, so they can be imagined as buyers without stores.
+User can have a role of admin or a normal user. Normal user either be an buyer or a seller at a given moment. It would be safe to say such a system has somewhat of a state-machine attributes - depending on a state (buyer/seller), back-end responds differently at user's API requests. Admins do not belong to stores, but can buy, so they can be imagined as buyers without stores.
 
 A a seller, user offers **products** and **packages of products** (discounted for quantity). As a buyer, user can buy products from other sellers. Transaction is made when a seller generates an invoice and the buyer finalizes it. Finalization of an invoice takes the amount from the seller and the money from the buyer, triggering a web socket message to the seller.
 
@@ -34,7 +34,7 @@ A user can be registered without a store. However, in that case, they cannot log
 - _seller_ - they create a store
 - _buyer_ - their store is assigned to them.
 
-### 1.3 Defnitions, acronyms, and abbreviations
+### 1.3 Definitions, acronyms, and abbreviations
 **PHP** - _interpreted, weakly typed programming language_
 
 **TDD** - _Test-Driven Development_
@@ -45,7 +45,7 @@ A user can be registered without a store. However, in that case, they cannot log
 
 ### 1.4 References
 
-Frontend application: https://github.com/foivz/pop-app-flutter
+Front-end application: https://github.com/foivz/pop-app-flutter
 
 ### 1.5
 
@@ -55,7 +55,7 @@ The rest of the document states functional requirements for the application. It 
 Application such as this one provides a well standardized and well documented API. Behind every API lies a larger infrastructure of data storage and business logic. This chapter describes the application in more detail with these factors in focus.
 
 ### 2.1 Product perspective
-This product is not totally self-contained. Its purpose is to serve as a backend to an already existing Flutter application and a future Angular web application for managing students.
+This product is not totally self-contained. Its purpose is to serve as a back-end to an already existing Flutter application and a future Angular web application for managing students.
 
 #### 2.1.1 Dependencies
 It uses a database. In project's initial phase, it's going to be an H2 database, but later a transition is going to be made to MySQL hosted on the same server.
@@ -80,7 +80,7 @@ _The web application uses endpoint that are going to be later defined as issues 
 | _Login User_                           |       Login a user in the application / get valid JWT.          | POST `/api/v2/users/login` |
 | _Register User_                        |       Register a user by using user's main defining attributes  | POST `/api/v2/users` |
 | _Activate/Deactivate User_             |       **ADMIN ONLY**: Activate a registered user to accept them and thereby enable them to log in. Deactivate a user to deny their account from logging in. | PATCH `/api/v2/users/{userId}/activated` |
-| _Set Role_                             |       Dynamically change role. It is already explained in 1.2.1 that changing role works similiar to changing a state of a state machine. API behaves differently for a buyer and a seller. | PATCH `/api/v2/users/{userId}/role` |
+| _Set Role_                             |       Dynamically change role. It is already explained in 1.2.1 that changing role works similar to changing a state of a state machine. API behaves differently for a buyer and a seller. | PATCH `/api/v2/users/{userId}/role` |
 | _Assign a Store_                       |       Assign employee to store.   | PATCH `/api/v2/user/{userId}/store` |
 | - | - | - |
 | _Get Wallet Balance_                   |       Get current balance state of the user. If user is buyer, then remaining funds for buying. If user is seller, then earned funds from selling.           | GET `/api/v2/balance` |
@@ -146,12 +146,12 @@ POP-App Backend provides an API for complete managing of a users-per-store-based
 1. Editing user info - User can change their information.
 2. Getting all available products - Buyer can receive a list of available products other than those from their own store.
 3. Getting other users' profiles - User can look at other user's profile, their balance, their store.
-4. Getting other stores' information - User can receive some other store and its rank on the leaderboards to compare it with their own.
+4. Getting other stores' information - User can receive some other store and its rank on the leader-boards to compare it with their own.
 5. Chatting with other users - User can find any other user and chat with them.
 6. Introduce web socket messages for any events - Events such as new product, new package, new user in store, new store, all trigger a web socket message just like the invoice creation does.
 
 ### 2.3 User characteristics
-Users of this back-end solution are programmers who are going to use the provided RESTful API on the POP-App frontend application.
+Users of this back-end solution are programmers who are going to use the provided RESTful API on the POP-App front-end application.
 Users of the mobile front-end application are students of 3rd year of _Economy of entrepreneurship_ studies.
 Users of the web front-end application are teachers who set money for students in their buyer roles and monitor store's successes.
 
@@ -160,12 +160,12 @@ Both front-end user groups have good technological knowledge and now how to use 
 
 ### 2.4 Constraints
 There are no constraints, but the application must absolutely NOT ever return a 500 code. Also, application needs to be available 100% of the time during the event's duration. Using Spring Boot hosted on a Tomcat server should take care of that.
-Since the expected users are students and teachers of limited technical knowledge, some of them might use their actual AAI LDAP user credentials. It is absolutely neccessary to prevent any harm to this data by encrypting the passwords using SHA 256 and 32 byte salt as soon as password is first sent to the server or a user updates a password.
+Since the expected users are students and teachers of limited technical knowledge, some of them might use their actual AAI LDAP user credentials. It is absolutely necessary to prevent any harm to this data by encrypting the passwords using SHA 256 and 32 byte salt as soon as password is first sent to the server or a user updates a password.
 
 Admin's session should exist only for a time-restricted period.
 
 ### 2.5 Assumptions and dependencies
-This application depends on having a valid backend set up with working MySQL database. Port 80 needs to be port-forwarded to the application for application to receive user HTTP requests.
+This application depends on having a valid back-end set up with working MySQL database. Port 80 needs to be port-forwarded to the application for application to receive user HTTP requests.
 The business rules of the application must not change. That includes: the role count, role changing, permissions of store's employees, product and package types.
 
 ## 3 Specific requirements
@@ -230,7 +230,7 @@ Warnings on FR-3:
 | Identifier | FR-4 |
 | ---------- | ---- |
 | Claim | System shall enable creating stores to the sellers. |
-| Explanation | A normal (non-Admin) user can be create a store after registration and before activation. After choosing the role `seller`, the user can apply a store name which, if untaken, becomes a new store. Each store is defined by its ID, unique name, employees, products/packages and its funds/balance. User must be in the `seller` role to create a store.
+| Explanation | A normal (non-Admin) user can be create a store after registration and before activation. After choosing the role `seller`, the user can apply a store name which, if not taken, becomes a new store. Each store is defined by its ID, unique name, employees, products/packages and its funds/balance. User must be in the `seller` role to create a store.
 
 Error handling on FR-4:
 - If a seller tries to register a store's name with less than 4 characters: `401: ERR_STORENAME_INVALID`.
@@ -247,7 +247,7 @@ Error handling on FR-4:
 | Explanation | A normal (non-Admin) user can be assigned a store after registration and activation. When assigned a store, the user chooses between being a seller in that store or a buyer when interacting with another store's employees. User must be in the `buyer` role to be assigned a store.
 
 Error handling on FR-5:
-- If a buyer tries to join a non-existant store: `501: ERR_STORE_NOT_AVAILABLE`.
+- If a buyer tries to join a non-existent store: `501: ERR_STORE_NOT_AVAILABLE`.
 - If a user tries to register a store as a buyer: `502: ERR_BUYER_CANNOT_CREATE_STORE`.
 - If a buyer tries to join a store, but is already assigned to one: `503: ERR_BUYER_ALREADY_HAS_STORE`.
 
@@ -257,11 +257,8 @@ Error handling on FR-5:
 
 | Identifier | FR-6 |
 | ---------- | ---- |
-| Claim | System shall enable . |
-| Explanation | .
-
-Error handling on FR-6:
-- If (...): `601: ERR_`.
+| Claim | System shall enable creating events to users with the Admin role. |
+| Explanation | Admin can create a new event. Each event is defined by `id` and `name`. An event encompasses users from one year with their respective products, packages and stores. All users except admins are tied to only one event. When a user registers, they are connected to currently active event.
 
 ***
 
@@ -269,8 +266,8 @@ Error handling on FR-6:
 
 | Identifier | FR-7 |
 | ---------- | ---- |
-| Claim | System shall enable . |
-| Explanation | .
+| Claim | System shall enable activating events to users with the Admin role. |
+| Explanation | Admin can activate an event. Only one event can be active at a time. An event encompasses users from one year with their respective products, packages and stores. All users except admins are tied to only one event. When a user registers, they are connected to currently active event..
 
 Error handling on FR-7:
 - If (...): `701: ERR_`.
