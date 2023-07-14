@@ -81,10 +81,10 @@ _The web application uses endpoint that are going to be later defined as issues 
 | _Register User_                        |       Register a user by using user's main defining attributes  | POST `/api/v2/users` |
 | _Activate/Deactivate User_             |       **ADMIN ONLY**: Activate a registered user to accept them and thereby enable them to log in. Deactivate a user to deny their account from logging in. | PATCH `/api/v2/users/{userId}/activated` |
 | _Set Role_                             |       Dynamically change role. It is already explained in 1.2.1 that changing role works similar to changing a state of a state machine. API behaves differently for a buyer and a seller. | PATCH `/api/v2/users/{userId}/role` |
-| _Assign a Store_                       |       Assign employee to store.   | PATCH `/api/v2/user/{userId}/store` |
+| _Assign a Store_                       |       Assign employee to store.   | PATCH `/api/v2/users/{userId}/store` |
 | - | - | - |
-| _Get Wallet Balance_                   |       Get current balance state of the user. If user is buyer, then remaining funds for buying. If user is seller, then earned funds from selling.           | GET `/api/v2/balance` |
-| _Set Wallet Balance_                   |       **ADMIN ONLY**: Set balance state of the buyer user. If user is seller, the funds they use as a buyer get updated.                                     | POST `/api/v2/balance` |
+| _Get Wallet Balance_                   |       Get current balance state of the user. If user is buyer, then remaining funds for buying. If user is seller, then earned funds from selling.           | GET `/api/v2/users/{userId}/balance` |
+| _Set Wallet Balance_                   |       **ADMIN ONLY**: Set balance state of the buyer user. If user is seller, the funds they use as a buyer get updated.                                     | POST `/api/v2/users/{userId}/balance` |
 | - | - | - |
 | _Create an event_                     |       **ADMIN ONLY**: Create a new event under which all users, stores, products and packages exist at a time. | POST `/api/v2/events` |
 | _Activate an event_                     |       **ADMIN ONLY**: Activate an event. Switches entire application context to another event. | PATCH `/api/v2/events/active` |
