@@ -333,11 +333,18 @@ Warnings on FR-10:
 
 | Identifier | FR-11 |
 | ---------- | ---- |
-| Claim | System shall enable . |
-| Explanation | .
+| Claim | System shall enable users to edit products in their assigned stores when in `seller` or `admin` role. |
+| Explanation | Any added product in a store can be edited. A `seller` can edit textual information: product's name, description, price or amount in stock. The `seller` can also re-upload the image. Same rules apply to product's attributes as defined in FR-10. Admins can also edit products.
 
 Error handling on FR-11:
-- If (...): `1101: ERR_`.
+- If user edits the product with the name already used by their or by another store: `1101: ERR_NAME_IN_USE`.
+- If user edits the product with an invalid name: `1102: ERR_NAME_INVALID`.
+- If user edits the product with an invalid description: `1103: ERR_DESCRIPTION_INVALID`.
+- If user edits the product with an invalid price: `1104: ERR_PRICE_INVALID`.
+- If user edits the product with an invalid quantity: `1105: ERR_QUANTITY_INVALID`.
+- If product doesn't exist: `1106: ERR_PRODUCT_NON_EXISTENT`.
+- If product belongs to other store: `1107: ERR_NOT_OWNER`.
+- If user is not in a seller (or admin) role: `1108: ERR_NOT_SELLER`.
 
 ***
 
