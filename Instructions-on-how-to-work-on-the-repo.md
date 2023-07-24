@@ -3,6 +3,15 @@
 The project's official language is English.
 The code, UI, communications here on GitHub; everything is in English.
 
+## IntelliJ
+When writing code, it's of utmost importance for the code to be clean and neat.
+
+Start off by always appending empty line with no white spaces on saving:
+![slika](https://github.com/foivz/pop-app-backend/assets/11699688/fc927087-a392-4cc1-89ac-827fbdb7b02d)
+
+After that, make sure that the code is formatted automatically on each save:
+![slika](https://github.com/foivz/pop-app-backend/assets/11699688/414b1332-2c15-481a-97cd-a72586226b27)
+
 ## Developing
 
 When developing, we create a new feature using the git-flow command `git flow feature`.
