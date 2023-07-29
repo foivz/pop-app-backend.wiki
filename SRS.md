@@ -422,9 +422,10 @@ Other message prefixes can be:
 
 All request messages except the login and register ones provide a JWT as `Authorization` key in the request header with format: `Bearer {token}`
 
-##### 3.2.1.1 Error handling for JWTs
+##### 3.2.1.1 Error handling for various errors
 If the JWT has expired: `1: ERR_JWT_EXPIRED`.
 If the JWT is not valid: `2: ERR_JWT_INVALID`.
+If the request is not valid: `3: ERR_BAD_REQUEST`.
 
 ##### 3.2.1.2 API Response specification
 All response messages received from this service have the following format:
