@@ -425,7 +425,7 @@ All request messages except the login and register ones provide a JWT as `Author
 ##### 3.2.1.1 Error handling for various errors
 If the JWT has expired: `1: ERR_JWT_EXPIRED`.
 If the JWT is not valid: `2: ERR_JWT_INVALID`.
-If the request is not valid: `3: ERR_BAD_REQUEST`.
+If the request body is not valid: `3: ERR_BAD_BODY` (primarily meant for bad requests).
 
 ##### 3.2.1.2 API Response specification
 All response messages received from this service have the following format:
