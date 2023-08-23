@@ -79,6 +79,7 @@ _The web application uses endpoint that are going to be later defined as issues 
 | ---- | ------- | -------- |
 | _Login User_                           |       Login a user in the application / get valid JWT.          | POST `/api/v2/auth/login` |
 | _Register User_                        |       Register a user by using user's main defining attributes  | POST `/api/v2/auth/register` |
+| _Refresh Token_                        |       When user's token expires, user can use a provided refresh token to generate a new token pair | POST `/api/v2/auth/refresh-token` |
 | _Activate/Deactivate User_             |       **ADMIN ONLY**: Activate a registered user to accept them and thereby enable them to log in. Deactivate a user to deny their account from logging in. | PATCH `/api/v2/users/{userId}/activated` |
 | _Set Role_                             |       Dynamically change role. It is already explained in 1.2.1 that changing role works similar to changing a state of a state machine. API behaves differently for a buyer and a seller. | PATCH `/api/v2/users/{userId}/role` |
 | _Assign a Store_                       |       Assign employee to store.   | PATCH `/api/v2/users/{userId}/store` |
