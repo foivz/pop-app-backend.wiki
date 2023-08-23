@@ -216,7 +216,7 @@ Error handling on FR-2:
 | Identifier | FR-3 |
 | ---------- | ---- |
 | Claim | System shall enable logging in to the registered user activated by the admin. |
-| Explanation | Logging in requires a valid username or password and provides a JWT token that's valid for 60 seconds. JWT payload contains the user's ID. Response from logging in includes the following data: user's id, first name, last name, username, email, current role as a string (either `buyer`, `seller` or `admin`), balance. If logged in user is not an admin, the response also contains store's id and the store's name. **It is very important to note:** normal/non-admin user can **only** log in to event in which they have been registered!
+| Explanation | Logging in requires a valid username or password and provides a token pair: a JWT that's valid for 60 seconds and a refresh token that's valid for 1 day. JWT payload contains the user's ID. Response from logging in includes the following data: user's id, first name, last name, username, email, current role as a string (either `buyer`, `seller` or `admin`), balance. If logged in user is not an admin, the response also contains store's id and the store's name. **It is very important to note:** normal/non-admin user can **only** log in to event in which they have been registered! When user's JWT token expires, user can access a route for refreshing tokens and refresh a token pair.
 
 Error handling on FR-3:
 - If a user with provided username does not exist: `301: ERR_USER_INVALID`.
@@ -427,6 +427,8 @@ All request messages except the login and register ones provide a JWT as `Author
 If the JWT has expired: `1: ERR_JWT_EXPIRED`.
 If the JWT is not valid: `2: ERR_JWT_INVALID`.
 If the request body is not valid: `3: ERR_BAD_BODY` (primarily meant for bad requests).
+If the refresh token is invalid: `4: ERR_REFRESH_TOKEN_INVALID`.
+If the refresh token is invalid: `5: ERR_REFRESH_TOKEN_EXPIRED`
 
 ##### 3.2.1.2 API Response specification
 All response messages received from this service have the following format:
