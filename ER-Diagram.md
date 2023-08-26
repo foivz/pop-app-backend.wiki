@@ -3,6 +3,12 @@
 This page depicts the ER diagram for the solution's database. It seems the old database broke some normal forms in its quest to be unnecessary complicated. The main focus on creating the new database's ER diagram is to make it dumb simple.
 
 ## New diagram
+### V4
+![er_model_v4](https://github.com/foivz/pop-app-backend/assets/11699688/babdfe94-252f-46b6-9fc2-3b5fceae2d19)
+
+New:
+- instead of 'users' enttity storing user's current refresh token, now there is a new table entity designed specifically for the token's safe storage, with all information there as well
+
 ### V3
 ![er_model_v3](https://github.com/foivz/pop-app-backend/assets/11699688/24e4dd30-2bc8-4c6d-aa96-fb9f7e8e7543)
 
