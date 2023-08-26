@@ -427,8 +427,8 @@ All request messages except the login and register ones provide a JWT as `Author
 If the JWT has expired: `1: ERR_JWT_EXPIRED`.
 If the JWT is not valid: `2: ERR_JWT_INVALID`.
 If the request body is not valid: `3: ERR_BAD_BODY` (primarily meant for bad requests).
-If the refresh token is invalid: `4: ERR_REFRESH_TOKEN_INVALID`.
-If the refresh token is invalid: `5: ERR_REFRESH_TOKEN_EXPIRED`
+If the refresh token is expired: `5: ERR_REFRESH_TOKEN_EXPIRED`.
+If the refresh token is invalid: `6: ERR_REFRESH_TOKEN_INVALID`
 
 ##### 3.2.1.2 API Response specification
 All response messages received from this service have the following format:
