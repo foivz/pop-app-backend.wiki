@@ -43,8 +43,8 @@ Without this commit it wasn't possible to register. (#1)
 
 ## Naming test methods
 Test methods are named in a way that every first word is lower-case (standard camelCase).
-✔️ `givenUserIsValid_whenDataRequestedIn_thenResponseContainsData()`
-✔️ `ifUserInvalid_onDataRequest_throwsDataException()`
-❌ `testGetData()` _(too little info on what's going on)_
-❌ `userOk_dataRequest_ok()` _(too vague)_
-❌ `givenUserIsValid_WhenDataRequestedIn_ThenResponseContainsData()` _(capital letters after underscores)_
+* ✔️ `givenUserIsValid_whenDataRequestedIn_thenResponseContainsData()`
+* ✔️ `ifUserInvalid_onDataRequest_throwsDataException()`
+* ❌ `testGetData()` _(too little info on what's going on)_
+* ❌ `userOk_dataRequest_ok()` _(too vague)_
+* ❌ `givenUserIsValid_WhenDataRequestedIn_ThenResponseContainsData()` _(capital letters after underscores)_
