@@ -237,7 +237,7 @@ Warnings on FR-3:
 | Explanation | A normal (non-Admin) user can create a store after registration and before activation/acceptance. After choosing the role `seller`, the user can apply a store name which, if not taken, becomes a new store given to that user. Each store is defined by its ID and a unique name. Of course, store also contains the event it belongs to and its current funds. Store is related to its employees and products/packages. User must be in the `seller` role to create a store, or they can be an admin.
 
 Error handling on FR-4:
-- If a seller tries to register a store's name with less than 4 characters: `401: ERR_STORENAME_INVALID`.
+- If a seller tries to register a store's name with less than 4 characters: `401: ERR_STORE_NAME_INVALID`.
 - If a user tries to join a store as a seller: `402: ERR_SELLER_CANNOT_JOIN_STORE`.
 - If a seller tries to create a store, but is already assigned to one: `403: ERR_SELLER_ALREADY_HAS_STORE`
 - If user cannot create store with current role: `404: ERR_ROLE_NOT_APPLICABLE`.
