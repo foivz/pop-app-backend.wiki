@@ -27,6 +27,9 @@ When developing, we create a new feature using the git-flow command `git flow fe
 Branch naming convention: _/feature/#_suggested-name_
 For example: _/feature/1_register-user_
 
+Using the git flow (after correctly initting it locally), a CLI command would look like this:
+`git flow feature start 1_register-user`
+
 Branches are **never** merged into the `main` branch directly! There should be a pull request for each branch and team members are QAs one to another. QA is performed by checking the Definition of Done (DoD) for each issue.
 
 ## Committing
