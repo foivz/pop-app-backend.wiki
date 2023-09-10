@@ -234,7 +234,7 @@ Warnings on FR-3:
 | Identifier | FR-4 |
 | ---------- | ---- |
 | Claim | System shall enable creating stores to the sellers. |
-| Explanation | A normal (non-Admin) user can be create a store after registration and before activation. After choosing the role `seller`, the user can apply a store name which, if not taken, becomes a new store. Each store is defined by its ID, unique name, employees, products/packages and its funds/balance. User must be in the `seller` role to create a store.
+| Explanation | A normal (non-Admin) user can create a store after registration and before activation/acceptance. After choosing the role `seller`, the user can apply a store name which, if not taken, becomes a new store given to that user. Each store is defined by its ID and a unique name. Of course, store also contains the event it belongs to and its current funds. Store is related to its employees and products/packages. User must be in the `seller` role to create a store, or they can be an admin.
 
 Error handling on FR-4:
 - If a seller tries to register a store's name with less than 4 characters: `401: ERR_STORENAME_INVALID`.
