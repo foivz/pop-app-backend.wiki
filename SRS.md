@@ -265,7 +265,7 @@ Error handling on FR-5:
 | Explanation | Admin can create a new event. New event is defined by its name and date created. There is also an `is_active` attribute in the database, but it is false by default. An event encompasses users from one year with their respective products, packages and stores. All users except admins are tied to only one event. When a user registers, they are connected to currently active event.
 
 Error handling on FR-6:
-- If the name of the new event has less than 5 characters: `601: ERR_EVENT_NAME_IN_USE`.
+- If the name of the new event has less than 5 characters: `601: ERR_EVENT_NAME_IS_INVALID`.
 - If the name of the new event is already in use: `602: ERR_EVENT_NAME_IN_USE`.
 
 ***
