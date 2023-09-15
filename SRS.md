@@ -429,6 +429,7 @@ If the JWT is not valid: `2: ERR_JWT_INVALID`.
 If the request body is not valid: `3: ERR_BAD_BODY` (primarily meant for bad requests).
 If the refresh token is expired: `5: ERR_REFRESH_TOKEN_EXPIRED`.
 If the refresh token is invalid: `6: ERR_REFRESH_TOKEN_INVALID`
+If role is not applicable for current action: `7: ERR_ROLE_NOT_APPLICABLE`
 
 ##### 3.2.1.2 API Response specification
 All response messages received from this service have the following format:
