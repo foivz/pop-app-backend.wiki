@@ -292,7 +292,6 @@ Error handling on FR-7:
 Error handling on FR-8:
 - If balance is over 9999.99 POP (balance > 999999): `801: ERR_AMOUNT_TOO_LARGE`.
 - If balance is less than 0: `802: ERR_AMOUNT_NEGATIVE`
-- If balance is not a number: `803: ERR_AMOUNT_NOT_NUMERIC`
 
 ***
 
