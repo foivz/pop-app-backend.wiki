@@ -221,7 +221,6 @@ Error handling on FR-2:
 Error handling on FR-3:
 - If a user with provided username does not exist: `301: ERR_USER_INVALID`.
 - If the user's passwords do not match up: `302: ERR_PASSWORD_INVALID`.
-- If a registered user tries to log in without being activated: `303: ERR_NOT_ACTIVATED`.
 
 Warnings on FR-3:
 - If the user has not chosen their store yet: `304: WARN_STORE_NOT_SET`
@@ -421,12 +420,20 @@ Other message prefixes can be:
 All request messages except the login and register ones provide a JWT as `Authorization` key in the request header with format: `Bearer {token}`
 
 ##### 3.2.1.1 Error handling for various errors
+
 If the JWT has expired: `1: ERR_JWT_EXPIRED`.
+
 If the JWT is not valid: `2: ERR_JWT_INVALID`.
+
 If the request body is not valid: `3: ERR_BAD_BODY` (primarily meant for bad requests).
+
 If the refresh token is expired: `5: ERR_REFRESH_TOKEN_EXPIRED`.
+
 If the refresh token is invalid: `6: ERR_REFRESH_TOKEN_INVALID`
+
 If role is not applicable for current action: `7: ERR_ROLE_NOT_APPLICABLE`
+
+If role is not applicable for current action: `8: ERR_NOT_ACTIVATED`
 
 ##### 3.2.1.2 API Response specification
 All response messages received from this service have the following format:
