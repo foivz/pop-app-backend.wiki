@@ -435,6 +435,8 @@ If role is not applicable for current action: `7: ERR_ROLE_NOT_APPLICABLE`
 
 If role is not applicable for current action: `8: ERR_NOT_ACTIVATED`
 
+If user does not have permission to execute wanted action: `9: ERR_AUTHORIZATION_NOT_SUFFICIENT`
+
 ##### 3.2.1.2 API Response specification
 All response messages received from this service have the following format:
 - success: boolean
