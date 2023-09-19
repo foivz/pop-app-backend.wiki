@@ -303,9 +303,8 @@ Error handling on FR-8:
 | Explanation | Every normal/non-admin user must be able to change their role at any moment from `buyer` to `seller` and vice versa. Changing roles has great impact on functionality of the application for a user. This functional requirement itself, however, changes nothing but an attribute in the user's data. Changing of roles changes the way products/packages and balance are fetched, and also denies access to some routes (e.g. user cannot create product when in `buyer` role, but can when in `seller` role). User can request a role change even before acceptance. Admin cannot change roles since they act as buyers without stores with extended permissions.
 
 Error handling on FR-9:
-- If invalid role is requested: `901: ERR_ROLE_NON_EXISTENT`.
-- If transition to the same role is requested: `902: ERR_ROLE_ALREADY_SELECTED`.
-- If user is Admin: `903: ERR_ADMIN_HAS_NO_ROLES`.
+- If invalid role is requested: `901: ERR_ROLE_NOT_AVAILABLE`.
+- If user is Admin: `902: ERR_CANNOT_CHANGE_ADMIN_ROLE`.
 
 ***
 
