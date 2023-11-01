@@ -192,6 +192,8 @@ Error handling on FR-1:
 - If a user tries to submit an email that's already in use, an error code is sent: `104: ERR_EMAIL_USED`.
 - If a user tries to submit an invalid password, an error code is sent: `105: ERR_PASSWORD_INVALID`.
 - If a user tries to register with a role that is not valid: `106: ERR_ROLE_INVALID`.
+- If a user tries to submit an invalid first name, an error code is sent: `107: ERR_FIRSTNAME_INVALID`.
+- If a user tries to submit an invalid last name, an error code is sent: `108: ERR_LASTNAME_INVALID`.
 
 
 ***
