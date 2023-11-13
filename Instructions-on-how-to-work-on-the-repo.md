@@ -3,6 +3,8 @@
 The project's official language is English.
 The code, UI, communications here on GitHub; everything is in English.
 
+You can always kick-start your project by watching the video I recorded of me adding a store-creation functionality: https://youtu.be/-QIdN67dp6k
+
 ## IntelliJ
 When writing code, it's of utmost importance for the code to be clean and neat.
 
